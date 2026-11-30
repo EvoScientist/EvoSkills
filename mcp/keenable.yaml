@@ -1,0 +1,11 @@
+name: keenable
+label: "Keenable  (web search and page reading — API key optional, unlocks higher rate limits)"
+description: "Web search and clean-markdown page fetch via Keenable"
+tags: [web-search]
+transport: http
+url: "https://api.keenable.ai/mcp"
+headers:
+  X-API-Key: "${KEENABLE_API_KEY}"
+env_key: KEENABLE_API_KEY
+env_hint: "export KEENABLE_API_KEY=... (optional — works without a key at 1,000 requests/hour per IP; get one at keenable.ai)"
+env_optional: true

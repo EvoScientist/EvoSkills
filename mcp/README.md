@@ -28,6 +28,7 @@ Once installed, the server is available to all agents in future EvoScientist ses
 | [`deepwiki`](deepwiki.yaml) | Search & read GitHub repo documentation | streamable_http |
 | [`docs-langchain`](docs-langchain.yaml) | Documentation for building agents with LangChain | streamable_http |
 | [`exa`](exa.yaml) | Neural web search and content retrieval | http |
+| [`keenable`](keenable.yaml) | Web search and page fetch (API key optional) | http |
 | [`perplexity`](perplexity.yaml) | AI-powered web search via Perplexity | stdio |
 | [`sequential-thinking`](sequential-thinking.yaml) | Chain-of-thought reasoning with sequential thinking steps | stdio |
 | [`ssh`](ssh.yaml) | Remote command execution and file transfer over SSH | stdio |
