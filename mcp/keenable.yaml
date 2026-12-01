@@ -7,5 +7,5 @@ url: "https://api.keenable.ai/mcp"
 headers:
   X-API-Key: "${KEENABLE_API_KEY}"
 env_key: KEENABLE_API_KEY
-env_hint: "export KEENABLE_API_KEY=... (optional — works without a key at 1,000 requests/hour per IP; get one at keenable.ai)"
+env_hint: "export KEENABLE_API_KEY=... (optional — keyless is 1,000 requests/hour per IP; get one at keenable.ai). NB: queries, fetched URLs and results are logged unless on Enterprise ZDR — see docs.keenable.ai/data-privacy"
 env_optional: true
