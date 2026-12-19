@@ -1,0 +1,6 @@
+name: health-vietnam
+label: "Health Vietnam  (WHO Asia-Pacific clinical guides, 13 stateless calculators & directory — no API key)"
+description: "Evidence-based clinical guides, 13 WHO Asia-Pacific calculators, and healthcare directory (read-only, informational)"
+tags: [healthcare, medicine, reference]
+transport: streamable_http
+url: "https://healthvietnam.com/mcp"
