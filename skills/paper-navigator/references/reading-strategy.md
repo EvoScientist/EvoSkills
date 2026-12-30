@@ -121,4 +121,4 @@ After reading multiple papers, build a mapping:
 - Which insights are versatile (solve many challenges)? → Powerful technique
 - Which insights are underexplored? → Potential for transfer
 
-Save the tree to `/artifacts/literature-tree.md` and update as you read more papers.
+Save the tree to `artifacts/literature-tree.md` in the workspace and update as you read more papers.

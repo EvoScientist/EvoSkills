@@ -4,7 +4,7 @@ description: "Iterative code refinement through plan → code → evaluate → r
 allowed-tools: "write_file edit_file read_file think_tool execute"
 metadata:
   author: EvoScientist
-  version: '1.0.0'
+  version: '1.0.1'
   tags: [core, code-generation, iteration, refinement]
 ---
 
@@ -27,7 +27,9 @@ Iterative code refinement through structured plan → code → evaluate → refi
 
 ## Before Starting: Load Context
 
-1. Read `/memory/experiment-memory.md` for proven strategies from past cycles (skip if it doesn't exist)
+`memory/` and `artifacts/` are in the workspace (your working directory), not in this skill's directory.
+
+1. Read `memory/experiment-memory.md` for proven strategies from past cycles (skip if it doesn't exist)
 2. Identify existing tests, linting config (pyproject.toml, ruff.toml), or CI setup in the workspace
 3. Check available tools:
    ```bash
@@ -137,7 +139,7 @@ See [references/evaluation-protocol.md](references/evaluation-protocol.md) for d
 
 ### Step 6: Log
 
-**CRITICAL: Append to `/artifacts/iteration_log.md` after every iteration.**
+**CRITICAL: Append to `artifacts/iteration_log.md` after every iteration.**
 
 Use the template at [assets/iteration-log-template.md](assets/iteration-log-template.md):
 
@@ -177,7 +179,7 @@ After all phases complete or global iteration limit is reached:
 ## Skill Integration
 
 ### Before Starting (load memory)
-Refer to **evo-memory** → Read `/memory/experiment-memory.md` for prior strategies
+Refer to **evo-memory** → Read `memory/experiment-memory.md` for prior strategies
 
 ### On Failure (stuck after max iterations)
 Refer to **experiment-craft** → 5-step diagnostic flow to understand the root cause before retrying
@@ -189,7 +191,7 @@ Report to the main agent → main agent continues pipeline (data-analysis, writi
 
 | Artifact | Location | Used By |
 |----------|----------|---------|
-| Iteration log | `/artifacts/iteration_log.md` | Main agent summary, evo-memory ESE |
+| Iteration log | `artifacts/iteration_log.md` | Main agent summary, evo-memory ESE |
 | Final code | Workspace root | Next pipeline step |
 | Test results | Iteration log entries | data-analysis-agent |
 

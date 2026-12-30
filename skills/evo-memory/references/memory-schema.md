@@ -6,11 +6,11 @@ Complete data structure definitions for Ideation Memory (M_I), Experimentation M
 
 | Memory Store | File Path | Created By |
 |-------------|-----------|------------|
-| Ideation Memory (M_I) | `/memory/ideation-memory.md` | First IDE or IVE trigger |
-| Experimentation Memory (M_E) | `/memory/experiment-memory.md` | First ESE trigger |
-| Evolution Reports | `/memory/evolution-reports/cycle_N_type.md` | Each evolution trigger |
+| Ideation Memory (M_I) | `memory/ideation-memory.md` | First IDE or IVE trigger |
+| Experimentation Memory (M_E) | `memory/experiment-memory.md` | First ESE trigger |
+| Evolution Reports | `memory/evolution-reports/cycle_N_type.md` | Each evolution trigger |
 
-All paths are relative to the workspace root. Memory files persist across sessions because `/memory/` maps to the shared memory directory.
+All paths are relative to the workspace root, so memory files persist across sessions in the same workspace.
 
 ## Ideation Memory (M_I) Schema
 
@@ -262,7 +262,7 @@ Total Cycles: [N]
 
 ### File Structure
 
-Reports are saved to `/memory/evolution-reports/cycle_N_type.md` where `type` is `ide`, `ive`, or `ese`.
+Reports are saved to `memory/evolution-reports/cycle_N_type.md` where `type` is `ide`, `ive`, or `ese`.
 
 ```markdown
 # Evolution Report: Cycle [N] — [IDE|IVE|ESE]

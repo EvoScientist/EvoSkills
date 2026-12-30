@@ -4,7 +4,7 @@ description: "Generates structured literature survey reports from collected pape
 allowed-tools: "write_file edit_file read_file think_tool"
 metadata:
   author: EvoScientist
-  version: '1.0.0'
+  version: '1.0.1'
   tags: [core, research, literature, survey, synthesis]
 ---
 
@@ -168,7 +168,7 @@ Assemble sections in outline order, then append formatted references:
 **1. Title** (Year). _Authors_. *Venue*. Citations: N. [[Link]](url)
 ```
 
-Save to `/artifacts/survey-{topic}-{date}.md`.
+Save to `artifacts/survey-{topic}-{date}.md` in the workspace.
 
 ---
 
