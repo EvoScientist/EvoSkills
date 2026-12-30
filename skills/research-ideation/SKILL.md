@@ -4,7 +4,7 @@ description: "End-to-end research ideation pipeline: literature grounding → mu
 allowed-tools: "write_file edit_file read_file think_tool execute"
 metadata:
   author: EvoScientist
-  version: '2.1.2'
+  version: '2.1.3'
   tags: [core, research, ideation, tournament, proposal]
 ---
 
@@ -51,9 +51,11 @@ Step 8: Validate and Iterate
 
 ## Step 0: Load Prior Knowledge from evo-memory
 
+`memory/`, `direction-summary.md` and `research-proposal.md` are in the workspace (your working directory), not in this skill's directory.
+
 **Before any ideation begins**, load Ideation Memory (M_I) from prior research cycles:
 
-1. Read M_I at `/memory/ideation-memory.md` (refer to `evo-memory` skill)
+1. Read M_I at `memory/ideation-memory.md` (refer to `evo-memory` skill)
 2. Select the **top-2 entries** (k_I=2) most relevant to the user's current goal by comparing each entry's Summary and Retrieval Tags against the goal
 3. **Feasible directions** from prior cycles → use as seeds in Step 3 (incorporate as candidate research directions alongside new ones; Step 3 still selects exactly 3 directions)
 4. **Unsuccessful directions** marked as fundamental failures → use during idea pruning in Step 4 (prune any idea that matches a fundamental failure pattern)
@@ -232,7 +234,7 @@ Which idea would you like to develop into a full proposal? (1/2/3, or combine el
 
 After the tournament and before the user selects, trigger `evo-memory` IDE (Idea Direction Evolution):
 
-1. Save the top-3 directions to `/direction-summary.md`
+1. Save the top-3 directions to `direction-summary.md`
 2. Trigger IDE protocol via `evo-memory` skill with the direction summary
 3. Each top direction is added to M_I as a feasible direction with its ELO score
 4. Any ideas that were clearly unworkable during refinement (Step 4) are recorded as unsuccessful directions with failure classification (fundamental vs implementation)
@@ -296,16 +298,16 @@ All paper discovery goes through `paper-navigator`. This skill does not search f
 
 | When | Action | Details |
 |------|--------|---------|
-| **Step 0** (before ideation) | **Read M_I** | Load `/memory/ideation-memory.md`, select top-2 relevant entries, use feasible directions as seeds, avoid fundamental failures |
+| **Step 0** (before ideation) | **Read M_I** | Load `memory/ideation-memory.md`, select top-2 relevant entries, use feasible directions as seeds, avoid fundamental failures |
 | **Step 6** (after tournament) | **Write M_I via IDE** | Save top-3 directions with ELO scores as feasible; save dead-end ideas as unsuccessful with failure classification |
 
 ## Handoff
 
 | To | When | Key Artifacts |
 |----|------|---------------|
-| `paper-planning` | Proposal complete (Step 7) → plan paper structure | `/research-proposal.md`, `/direction-summary.md` |
-| `experiment-pipeline` | Proposal complete (Step 7) → start experiments | `/research-proposal.md`, `/direction-summary.md` |
-| `evo-memory` | After tournament (Step 6) → update Ideation Memory via IDE protocol | `/direction-summary.md` |
+| `paper-planning` | Proposal complete (Step 7) → plan paper structure | `research-proposal.md`, `direction-summary.md` |
+| `experiment-pipeline` | Proposal complete (Step 7) → start experiments | `research-proposal.md`, `direction-summary.md` |
+| `evo-memory` | After tournament (Step 6) → update Ideation Memory via IDE protocol | `direction-summary.md` |
 
 ---
 

@@ -4,7 +4,7 @@ description: "Guides structured 4-stage experiment execution with attempt budget
 allowed-tools: "write_file edit_file read_file think_tool execute"
 metadata:
   author: EvoScientist
-  version: '1.0.0'
+  version: '1.0.1'
   tags: [core, experimentation, experiment-design]
 ---
 
@@ -28,11 +28,13 @@ The 4-stage pipeline solves both problems. It enforces a strict order (each stag
 
 ## Before Starting: Load Prior Knowledge
 
+`memory/` and `experiments/` are in the workspace (your working directory), not in this skill's directory.
+
 If coming from `research-ideation`, your research proposal (Step 7) provides the experiment plan — datasets, baselines, metrics, and ablation design — that maps directly to Stages 1-4 below.
 
 Before entering the pipeline, load Experimentation Memory (M_E) from prior cycles:
 
-1. Refer to the **evo-memory** skill → Read M_E at `/memory/experiment-memory.md`
+1. Refer to the **evo-memory** skill → Read M_E at `memory/experiment-memory.md`
 2. Select the top-1 entry (k_E=1) most relevant to the current experiment domain by comparing each entry's Context and Category against the current problem
 3. The selected strategy informs hyperparameter ranges (Stage 2), debugging approaches (Stages 1-3), and training configurations across all stages
 4. If M_E doesn't exist yet (first cycle), skip this step and proceed — your results will seed M_E via ESE after pipeline completion
@@ -48,7 +50,7 @@ Each stage follows a **generate → execute → record → diagnose → revise**
 | 3. Proposed Method | Implement & validate novel method | ≤12 attempts | Outperforms tuned baseline on primary metric, consistent across 3 runs |
 | 4. Ablation Study | Prove each component's contribution | ≤18 attempts | All claims evidenced with controlled experiments |
 
-Each stage saves artifacts to `/experiments/stageN_name/`.
+Each stage saves artifacts to `experiments/stageN_name/`.
 
 ### The Stage Loop
 
@@ -79,7 +81,7 @@ Within every stage, repeat this cycle for each attempt:
 
 **When to load `experiment-craft`**: If attempts 1-5 all fail significantly (>10% gap), switch to the 5-step diagnostic flow to isolate the cause before burning more attempts.
 
-**Output**: `/experiments/stage1_baseline/` containing results, config, and verified baseline code.
+**Output**: `experiments/stage1_baseline/` containing results, config, and verified baseline code.
 
 See [references/stage-protocols.md](references/stage-protocols.md) for detailed initial implementation checklists.
 
@@ -103,7 +105,7 @@ See [references/stage-protocols.md](references/stage-protocols.md) for detailed 
 
 **When to load `experiment-craft`**: If results are highly unstable (variance > 20%) across runs, there's likely a training instability issue. Use diagnostic flow.
 
-**Output**: `/experiments/stage2_tuning/` containing tuning logs, final config, and stability verification.
+**Output**: `experiments/stage2_tuning/` containing tuning logs, final config, and stability verification.
 
 See [references/attempt-budget-guide.md](references/attempt-budget-guide.md) for budget rationale and adjustment rules.
 
@@ -135,7 +137,7 @@ The `evo-memory` skill will classify the failure as:
 - **Implementation failure**: Bugs or missing tricks → retryable in a future cycle.
 - **Fundamental direction failure**: Core idea doesn't work → update ideation memory to prevent retrying.
 
-**Output**: `/experiments/stage3_method/` containing method code, results, comparison with baseline.
+**Output**: `experiments/stage3_method/` containing method code, results, comparison with baseline.
 
 ## Stage 4: Ablation Study
 
@@ -160,7 +162,7 @@ The `evo-memory` skill will classify the failure as:
 
 **When to load `experiment-craft`**: If ablation results contradict your hypothesis (removing a component improves results), use diagnostic flow to understand why.
 
-**Output**: `/experiments/stage4_ablation/` containing ablation results table, per-component analysis.
+**Output**: `experiments/stage4_ablation/` containing ablation results table, per-component analysis.
 
 See [references/stage-protocols.md](references/stage-protocols.md) for detailed ablation design patterns.
 
@@ -230,7 +232,7 @@ Also pass results to `evo-memory` for evolution updates:
 
 ### Before Starting (load memory)
 Refer to the **evo-memory** skill to read Experimentation Memory:
-→ Read M_E at `/memory/experiment-memory.md`
+→ Read M_E at `memory/experiment-memory.md`
 
 ### On Failure (within any stage)
 Refer to the **experiment-craft** skill for 5-step diagnostic:

@@ -69,7 +69,7 @@ Record any stage regressions (e.g., discovering a Stage 1 issue during Stage 3):
 
 - [ ] Pipeline succeeded → Trigger ESE (Experiment Strategy Evolution)
 - [ ] No executable code within budget, or method underperforms baseline → Trigger IVE (Idea Validation Evolution)
-- [ ] Evolution report written to `/memory/evolution-reports/`
+- [ ] Evolution report written to `memory/evolution-reports/`
 
 ## Handoff Checklist
 

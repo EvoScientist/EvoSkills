@@ -38,7 +38,7 @@ Used in POINT when the query is ambiguous. Full structure in `disambiguation.md`
 
 ## Reading Notes
 
-When the user asks to read a paper (POINT, URL input), use the template at `assets/paper-summary-template.md`. Save to `artifacts/paper-notes/<paper-id>.md`.
+When the user asks to read a paper (POINT, URL input), use the template at `assets/paper-summary-template.md`. Save to `artifacts/paper-notes/<paper-id>.md` in the workspace.
 
 Reading depth:
 
